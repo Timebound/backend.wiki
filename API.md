@@ -14,7 +14,7 @@ To authenticate user, the token key should be included in the Authorization HTTP
 
 There is only one way to get an authorization token - get it at registration.
 
-Every request to this api must be authenticated, except marked with [NOT-AUTHED] tag.
+Every request to this api must be authenticated, except marked with *[NOT-AUTHED]* tag.
 
 ### Making request
 Timebound REST API provide access to resources via URI paths. The response format is JSON. Your requests will be the standard HTTP methods like GET, PUT, PATCH, POST and DELETE.
@@ -30,7 +30,7 @@ Create new user.
 Empty
 
 ##### Response data
-* **authtoken** *string* Token that app must use for every authenticated request
+* **auth-token** *string* Token that app must use for every authenticated request
 
 ## User Preferences
 
