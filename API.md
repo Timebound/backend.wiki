@@ -1,15 +1,22 @@
-# Timebound Backend API (DRAFT)
+# Timebound Backend REST API v1 (WORK IN PROGRESS)
 
-## Authentication
-Timbound API authentication is Token-based.
+## Working with API
 
-To authenticate, the token key should be included in the Authorization HTTP header. The key should be prefixed by the string literal "Token", with whitespace separating the two strings. For example:
+### Authentication
+Timbound API user authentication is Token-based.
+
+To authenticate user, the token key should be included in the Authorization HTTP header. The key should be prefixed by the string literal "Token", with whitespace separating the two strings. For example:
 
 `Authorization: Token 9944b09199c62bcf9418ad846dd0e4bbdfc6ee4b`
 
 There is only one way to get an authorization token - get it at registration.
 
 Every request to this api must be authenticated, except marked with [NOT-AUTHED] tag.
+
+### Making request
+Timebound REST API provide access to resources via URI paths. To use a REST API, your application will make an HTTP request and parse the response. The response format is JSON. Your requests will be the standard HTTP methods like GET, PUT, PATCH, POST and DELETE.
+
+URIs for the API resource have the following structure: https://__timebound_host_name__/api/__api_version__/__resource_name__
 
 ## User Registration
 
@@ -123,20 +130,20 @@ Represents image, that can be resized
 Resizing is done by adding GET attributes to *url*
 For example, url is http://host/image.jpg
 ##### Fit
-Fit image inside box with width W and height H: http://host/image.jpg?fit=WxH
+Fit image inside box with width W and height H: `http://host/image.jpg?fit=WxH`
 ##### Crop
-Fit and crop image inside box with width W and height H: http://host/image.jpg?crop=WxH
+Fit and crop image inside box with width W and height H: `http://host/image.jpg?crop=WxH`
 
 ### EventMedia
 Represents media element of Story Event
 
 #### EventMedia Data Structure
-* **media_type** *string* Type of media, currently supported only "Image"
+* **media_type** *string* Type of media, currently supported only *Image*
 * **media** *Image* media, currently supported only *Image*
 * **description** *string* short description of this media
 
 ### DateTime
-String of date and time in ISO 8601 format, eg '2013-01-29T12:34:56.000000Z'
+String of date and time in ISO 8601 format, eg `2013-01-29T12:34:56.000000Z`
 
 ### TimeInterval
 Interval of time in number of seconds, integer
@@ -144,4 +151,4 @@ Interval of time in number of seconds, integer
 ### NotificationLevel
 Represents level of push-notification
 
-String with one of this values "none", "important" and "all"
+String with one of this values *none*, *important* and *all*
