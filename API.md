@@ -81,7 +81,7 @@ Get one Story
 ## Story Subscription
 Manage user story subscriptions
 
-## Story Subscription Data Structure
+### Story Subscription Data Structure
 * **progress** *integer* *readonly* Duration of user progress of current storty in seconds
 * **current-datetime** *DateTime* *readonly* User's time in story
 * **notification-level** *NotificationLevel* Default is *important*
