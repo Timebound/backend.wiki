@@ -1,4 +1,4 @@
-# Timebound Backend API
+# Timebound Backend API (DRAFT)
 
 ## Authentication
 Timbound API authentication is Token-based.
@@ -8,6 +8,8 @@ To authenticate, the token key should be included in the Authorization HTTP head
 `Authorization: Token 9944b09199c62bcf9418ad846dd0e4bbdfc6ee4b`
 
 There is only one way to get an authorization token - get it at registration.
+
+Every request to this api must be authenticated, except marked with [NOT-AUTHED] tag.
 
 ## User Registration
 
@@ -41,7 +43,7 @@ Retrieve user preferences
 
 ## Story
 
-### Model Data Structure
+### Story Data Structure
 * **uri** *string* URI of this resource
 * **id** *string* Unique identifier
 * **title** *string*
@@ -57,18 +59,18 @@ Retrieve user preferences
 List all available stories
 
 #### Response data
-List of *Model Data*
+List of *Story Data Structure*
 
 ### GET /story/{id}/
 Get one Story
 
 #### Response data
-*Story Model Data*
+*Story Data Structure*
 
 ## Story Subscription
 Manage user story subscriptions
 
-## Model Data Structure
+## Story Subscription Data Structure
 * **progress** *integer* *readonly* Duration of user progress of current storty in seconds
 * **current-datetime** *DateTime* *readonly* User's time in story
 * **notification-level** *NotificationLevel* Default is *important*
@@ -78,13 +80,13 @@ Manage user story subscriptions
 Subscribe user to the story
 
 ##### Request data
-*Story Subscription Model Data*
+*Story Subscription Data Structure*
 
 ### PUT or PATCH /story/{id}/subscription/
 Change user subscription settings
 
 ##### Request data
-*Story Subscription Model Data* or it's part (for PATCH request)
+*Story Subscription Data Structure* or it's part (for PATCH request)
 
 ### DELETE /story/{id}/subscription/
 Unsubscribe user from this story
@@ -93,7 +95,7 @@ Unsubscribe user from this story
 
 Part of story
 
-### Model Data Structure
+### Story Event Data Structure
 * **uri** *string* URI of this resource
 * **id** *string* Unique identifier
 * **text** *rich text*
@@ -105,7 +107,7 @@ Part of story
 List all story events, that are available for user at current time.
 
 #### Response data
-List of *Story Event Model Data* in chronological order or empty list if user is not has been subscribed for this story
+List of *Story Event Data Structure* in chronological order or empty list if user is not has been subscribed for this story
 
 ## Data Types
 
