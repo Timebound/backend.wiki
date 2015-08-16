@@ -14,7 +14,7 @@ There is only one way to get an authorization token - get it at registration.
 Every request to this api must be authenticated, except marked with [NOT-AUTHED] tag.
 
 ### Making request
-Timebound REST API provide access to resources via URI paths. To use a REST API, your application will make an HTTP request and parse the response. The response format is JSON. Your requests will be the standard HTTP methods like GET, PUT, PATCH, POST and DELETE.
+Timebound REST API provide access to resources via URI paths. The response format is JSON. Your requests will be the standard HTTP methods like GET, PUT, PATCH, POST and DELETE.
 
 URIs for the API resource have the following structure: https://__timebound_host_name__/api/__api_version__/__resource_name__
 
@@ -54,7 +54,7 @@ Retrieve user preferences
 * **uri** *string* URI of this resource
 * **id** *string* Unique identifier
 * **title** *string*
-* **description** *rich text*
+* **description** *RichText*
 * **background-image** *Image*
 * **share-url** *string* URL for social sharing
 * **duration** *TimeInterval* Duration of story
@@ -105,7 +105,7 @@ Part of story
 ### Story Event Data Structure
 * **uri** *string* URI of this resource
 * **id** *string* Unique identifier
-* **text** *rich text*
+* **text** *RichText*
 * **share-url** *string* URL for social sharing
 * **datetime** *DateTime* Date and time when the event occurred
 * **media** *List of EventMedia* images, video etc
@@ -152,3 +152,6 @@ Interval of time in number of seconds, integer
 Represents level of push-notification
 
 String with one of this values *none*, *important* and *all*
+
+### RichText
+TODO
