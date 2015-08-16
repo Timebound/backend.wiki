@@ -1,4 +1,4 @@
-# Timebound Backend API
+# Timebound API
 **WORK IN PROGRESS**
 
 version: *v1*
