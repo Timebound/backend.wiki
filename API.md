@@ -1,4 +1,6 @@
-# Timebound Backend REST API v1 (WORK IN PROGRESS)
+# Timebound Backend API
+**WORK IN PROGRESS**
+version: *v1*
 
 ## Working with API
 
@@ -34,6 +36,7 @@ Empty
 ### User Preferences Data Structure
 * **language** *string* User language code, choices are *en* and *ru*. Default *en*
 * **notification-level** *NotificationLevel* Default is *important*
+* **mute-notifications-during** *TimeInterval* Notifications will not been pushed until this time
 * **timezone** *string* Name of user's timezone in TZ-databse notation. Default *Europe/London*
 
 ### PUT or PATCH /user/prefereneces/
