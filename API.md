@@ -66,14 +66,14 @@ GCMDevice for Android, APNSDevice for iOS. Both have same data structure.
 Add Android device
 
 ##### Request data
-**Device Data Structure**
+*Device Data Structure*
 
 ### POST /user/device/apnsdevice
 
 Add iOS device
 
 ##### Request data
-**Device Data Structure**
+*Device Data Structure*
 
 ## Event
 
