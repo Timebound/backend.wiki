@@ -52,61 +52,61 @@ Retrieve user preferences
 ##### Response data
 *User Preferences Data Structure*
 
-## Story
+## Event
 
-### Story Data Structure
+### Event Data Structure
 * **uri** *string* URI of this resource
 * **id** *string* Unique identifier
 * **title** *string*
 * **description** *RichText*
 * **background-image** *Image*
 * **share-url** *string* URL for social sharing
-* **duration** *TimeInterval* Duration of story
-* **start-datetime** *DateTime* Date when the story began
-* **end-datetime** *DateTime* Date when the story is over
-* **is_subscribed** *bool* Is user subscribed to this story
+* **duration** *TimeInterval* Duration of event
+* **start-datetime** *DateTime* Date when the event began
+* **end-datetime** *DateTime* Date when the event is over
+* **is_subscribed** *bool* Is user subscribed to this event
 
-### GET /story/
-List all available stories
-
-#### Response data
-List of *Story Data Structure*
-
-### GET /story/{id}/
-Get one Story
+### GET /event/
+List all available events
 
 #### Response data
-*Story Data Structure*
+List of *Event Data Structure*
 
-## Story Subscription
-Manage user story subscriptions
+### GET /event/{id}/
+Get one Event
 
-### Story Subscription Data Structure
-* **progress** *integer* *readonly* Duration of user progress of current storty in seconds
-* **current-datetime** *DateTime* *readonly* User's time in story
+#### Response data
+*Event Data Structure*
+
+## Event Subscription
+Manage user event subscriptions
+
+### Event Subscription Data Structure
+* **progress** *integer* *readonly* Duration of user progress of current event in seconds
+* **current-datetime** *DateTime* *readonly* User's time in event
 * **notification-level** *NotificationLevel* Default is *important*
 
 
-### POST /story/{id}/subscription/
-Subscribe user to the story
+### POST /event/{id}/subscription/
+Subscribe user to the event
 
 ##### Request data
-*Story Subscription Data Structure*
+*Event Subscription Data Structure*
 
-### PUT or PATCH /story/{id}/subscription/
+### PUT or PATCH /event/{id}/subscription/
 Change user subscription settings
 
 ##### Request data
-*Story Subscription Data Structure* or it's part (for PATCH request)
+*Event Subscription Data Structure* or it's part (for PATCH request)
 
-### DELETE /story/{id}/subscription/
-Unsubscribe user from this story
+### DELETE /event/{id}/subscription/
+Unsubscribe user from this event
 
-## Story Event
+## Event Update
 
-Part of story
+Part of event
 
-### Story Event Data Structure
+### Event Update Data Structure
 * **uri** *string* URI of this resource
 * **id** *string* Unique identifier
 * **text** *RichText*
@@ -114,11 +114,11 @@ Part of story
 * **datetime** *DateTime* Date and time when the event occurred
 * **media** *List of EventMedia* images, video etc
 
-### GET /story/{id}/events/
-List all story events, that are available for user at current time.
+### GET /event/{id}/updates/
+List all event updates, that are available for user at current time.
 
 #### Response data
-List of *Story Event Data Structure* in chronological order or empty list if user is not has been subscribed for this story
+List of *Event Update Data Structure* in chronological order or empty list if user is not has been subscribed for this event
 
 ## Data Types
 
@@ -139,7 +139,7 @@ Fit image inside box with width W and height H: `http://host/image.jpg?fit=WxH`
 Fit and crop image inside box with width W and height H: `http://host/image.jpg?crop=WxH`
 
 ### EventMedia
-Represents media element of Story Event
+Represents media element of Event Update
 
 #### EventMedia Data Structure
 * **media_type** *string* Type of media, currently supported only *Image*
