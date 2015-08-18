@@ -52,6 +52,29 @@ Retrieve user preferences
 ##### Response data
 *User Preferences Data Structure*
 
+## User Device
+
+Represents user's mobile phone for push notifications.
+GCMDevice for Android, APNSDevice for iOS. Both have same data structure.
+
+### Device Data Structure
+* **device_id** *string* *optional* A UUID for the device obtained from Android/iOS APIs
+* **registration_id** *string* *required* The GCM registration id or the APNS token for the device
+
+### POST /user/device/gcmdevice
+
+Add Android device
+
+##### Request data
+**Device Data Structure**
+
+### POST /user/device/apnsdevice
+
+Add iOS device
+
+##### Request data
+**Device Data Structure**
+
 ## Event
 
 ### Event Data Structure
